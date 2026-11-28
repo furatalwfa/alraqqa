@@ -6,15 +6,19 @@
   <title>فرات الوفا — اليوم الوطني السوري</title>
   <style>
     :root {
-      --bg-main: #0b131e;
-      --bg-card: #132030;
-      --bg-card-hover: #192b40;
-      --border-subtle: rgba(255, 255, 255, 0.1);
+      --bg-maroon-dark: #280912;
+      --bg-maroon-mid: #430f1e;
+      --bg-maroon-panel: rgba(34, 7, 15, 0.88);
+      --bg-maroon-card: rgba(56, 13, 25, 0.78);
+      --bg-maroon-hover: rgba(77, 19, 35, 0.92);
+      --gold: #988561;
+      --gold-light: #bfa97e;
+      --gold-soft: rgba(152, 133, 97, 0.22);
+      --border-gold: rgba(152, 133, 97, 0.42);
+      --text-main: #fdf8ef;
+      --text-muted: #d8cbb4;
       --accent-green: #15803d;
-      --accent-green-bright: #22c55e;
-      --accent-gold: #eab308;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --accent-green-hover: #16a34a;
       --danger: #fca5a5;
     }
 
@@ -26,14 +30,31 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #13253a 0%, var(--bg-main) 65%);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
+      background-color: var(--bg-maroon-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(152, 133, 97, 0.18) 0%, transparent 55%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(152, 133, 97, 0.055) 0px,
+          rgba(152, 133, 97, 0.055) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(152, 133, 97, 0.055) 0px,
+          rgba(152, 133, 97, 0.055) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(165deg, var(--bg-maroon-mid) 0%, var(--bg-maroon-dark) 75%);
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 24px 16px 48px;
     }
@@ -41,20 +62,20 @@
     /* الترويسة والترحيب */
     .hero {
       text-align: center;
-      background: rgba(19, 32, 48, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
+      background: var(--bg-maroon-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
       padding: 28px 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(152, 133, 97, 0.15);
     }
 
     .creator-badge {
       display: inline-block;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 14px;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 4px 16px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 700;
@@ -65,49 +86,106 @@
       font-size: clamp(1.6rem, 3.2vw, 2.4rem);
       color: #ffffff;
       margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     .hero p.subtitle {
-      color: var(--accent-gold);
+      color: var(--gold-light);
       font-weight: 600;
       margin-bottom: 10px;
     }
 
     .hero p.gift-note {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       color: var(--text-muted);
       font-size: 0.96rem;
     }
 
+    /* نافذة مميزة لحساب فرات الوفا */
+    .featured-account-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(120deg, rgba(67, 15, 30, 0.92), rgba(34, 7, 15, 0.95));
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .featured-account-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 780px;
+    }
+
+    .featured-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .featured-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .featured-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* شبكة العمل الرئيسية */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(300px, 440px) 1fr;
+      grid-template-columns: minmax(310px, 450px) 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .workspace {
         grid-template-columns: 1fr;
       }
     }
 
     .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      background: var(--bg-maroon-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     }
 
     .panel-title {
       font-size: 1.15rem;
       font-weight: 700;
+      color: var(--gold-light);
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-gold);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -117,10 +195,10 @@
     .canvas-box {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 24px 24px;
+      background: repeating-conic-gradient(#38121d 0% 25%, #20070e 0% 50%) 50% / 24px 24px;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-gold);
       margin-bottom: 14px;
     }
 
@@ -134,13 +212,14 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(152, 133, 97, 0.12);
+      border: 1px solid rgba(152, 133, 97, 0.25);
       padding: 8px 12px;
       border-radius: 10px;
     }
 
     .control-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .control-label {
@@ -148,12 +227,12 @@
       justify-content: space-between;
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: var(--accent-green-bright);
+      accent-color: var(--gold);
       cursor: pointer;
     }
 
@@ -169,34 +248,57 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: rgba(152, 133, 97, 0.14);
       color: var(--text-main);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
       text-decoration: none;
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(152, 133, 97, 0.26);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold-light);
+      color: #1f060d;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
     }
 
     .btn-primary {
       background: var(--accent-green);
-      border-color: rgba(34, 197, 94, 0.5);
+      border-color: rgba(34, 197, 94, 0.55);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: #16a34a;
+      background: var(--accent-green-hover);
     }
 
     .btn-full {
       grid-column: 1 / -1;
+    }
+
+    .cutout-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-gold);
+    }
+
+    .cutout-status {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-top: 8px;
+      min-height: 20px;
     }
 
     /* مكتبة الإطارات */
@@ -216,18 +318,18 @@
     .tab-btn {
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold);
+      background: rgba(152, 133, 97, 0.1);
       color: var(--text-muted);
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      background: var(--accent-green);
-      color: #ffffff;
-      border-color: rgba(34, 197, 94, 0.6);
+      background: var(--gold);
+      color: #1f060d;
+      border-color: var(--gold-light);
     }
 
     .search-input {
@@ -235,29 +337,29 @@
       min-width: 220px;
       padding: 9px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(11, 19, 30, 0.75);
+      border: 1px solid var(--border-gold);
+      background: rgba(24, 5, 11, 0.85);
       color: var(--text-main);
       font-size: 0.9rem;
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--accent-green-bright);
+      border-color: var(--gold-light);
     }
 
     .frames-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 14px;
-      max-height: 680px;
+      max-height: 760px;
       overflow-y: auto;
       padding-left: 4px;
     }
 
     .frame-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-maroon-card);
+      border: 1px solid rgba(152, 133, 97, 0.28);
       border-radius: 14px;
       padding: 10px;
       text-align: center;
@@ -267,12 +369,14 @@
 
     .frame-card:hover {
       transform: translateY(-2px);
-      background: var(--bg-card-hover);
+      background: var(--bg-maroon-hover);
+      border-color: var(--gold);
     }
 
     .frame-card.selected {
-      border-color: var(--accent-green-bright);
-      background: rgba(34, 197, 94, 0.12);
+      border-color: var(--gold-light);
+      background: rgba(152, 133, 97, 0.24);
+      box-shadow: 0 0 0 1px var(--gold);
     }
 
     .frame-thumb-wrap {
@@ -280,7 +384,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 10px;
       overflow: hidden;
-      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 16px 16px;
+      background: repeating-conic-gradient(#38121d 0% 25%, #20070e 0% 50%) 50% / 16px 16px;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -296,7 +400,7 @@
 
     .frame-name {
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -309,17 +413,17 @@
     /* التذييل */
     footer.site-footer {
       margin-top: 28px;
-      background: rgba(19, 32, 48, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px;
+      background: var(--bg-maroon-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px;
       text-align: center;
     }
 
     .footer-meta {
       color: var(--text-muted);
       font-size: 0.9rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .social-links {
@@ -330,17 +434,20 @@
     }
 
     .social-link {
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      background: rgba(152, 133, 97, 0.12);
       color: var(--text-main);
       font-size: 0.85rem;
+      font-weight: 600;
       text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .social-link:hover {
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(152, 133, 97, 0.28);
+      border-color: var(--gold-light);
     }
   </style>
 </head>
@@ -354,6 +461,29 @@
         هذه هدية متواضعة لأحرار وثوار سوريا من أخيكم فرات الوفا من لديه اقتراح تصاميم لإطارات أخرى يرجى متابعتي عبر الفيسبوك لاستقبال طلباتكم
       </p>
     </header>
+
+    <!-- نافذة مميزة لحساب فرات الوفا -->
+    <section class="featured-account-card" aria-label="حساب فرات الوفا">
+      <div class="featured-account-info">
+        <div class="featured-avatar">ف.و</div>
+        <div>
+          <div class="featured-title">حساب فرات الوفا — استقبال طلبات واقتراحات الإطارات</div>
+          <div class="featured-desc">
+            تواصل مباشرة مع فرات الوفا عبر فيسبوك لاقتراح إطارات وطنية أو مهنية جديدة أو إرسال ملاحظاتك حول التصاميم.
+          </div>
+        </div>
+      </div>
+      <div class="featured-actions">
+        <a
+          class="btn btn-gold"
+          href="https://www.facebook.com/share/1QPChYoDiG/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          حساب فرات الوفا (فيسبوك)
+        </a>
+      </div>
+    </section>
 
     <main class="workspace">
       <!-- قسم المعاينة والتعديل -->
@@ -404,6 +534,23 @@
 
           <button type="button" class="btn btn-primary btn-full" id="downloadPngBtn">تحميل PNG</button>
         </div>
+
+        <!-- تفريغ الإطار وتصدير PNG شفاف -->
+        <div class="cutout-box">
+          <div class="control-group">
+            <div class="control-label">
+              <span>حساسية تفريغ الخلفية الفاتحة</span>
+              <span id="thresholdValue">235</span>
+            </div>
+            <input id="thresholdRange" type="range" min="180" max="254" value="235" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="cutoutFrameBtn">تفريغ الإطار (PNG شفاف)</button>
+            <button type="button" class="btn" id="downloadCutoutPngBtn">تنزيل الإطار المفرّغ PNG</button>
+          </div>
+          <div class="cutout-status" id="cutoutStatus"></div>
+        </div>
       </section>
 
       <!-- قسم مكتبة الإطارات -->
@@ -436,11 +583,11 @@
         فرات الوفا — معالجة محلية فورية عبر HTML5 Canvas
       </div>
       <div class="social-links">
-        <a class="social-link" href="https://furatalwfa.github.io/alraqqa/" target="_blank" rel="noopener">الموقع الرسمي</a>
-        <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener">فرات الوفا (فيسبوك)</a>
-        <a class="social-link" href="https://t.me/" target="_blank" rel="noopener">إعلاميون بلا حدود الرقة (تيليجرام)</a>
-        <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener">إعلاميون بلا حدود الرقة (فيسبوك)</a>
-        <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener">إعلاميون بلا حدود الرقة (إنستغرام)</a>
+        <a class="social-link" href="https://furatalwfa.github.io/alraqqa/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a>
+        <a class="social-link" href="https://www.facebook.com/share/1QPChYoDiG/" target="_blank" rel="noopener noreferrer">حساب فرات الوفا (فيسبوك)</a>
+        <a class="social-link" href="https://t.me/raqqarwb" target="_blank" rel="noopener noreferrer">إعلاميون بلا حدود الرقة (تيليجرام)</a>
+        <a class="social-link" href="https://www.facebook.com/share/1E4H2t2nCP/" target="_blank" rel="noopener noreferrer">إعلاميون بلا حدود الرقة (فيسبوك)</a>
+        <a class="social-link" href="https://www.instagram.com/raqqarwb/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">إعلاميون بلا حدود الرقة (إنستغرام)</a>
       </div>
     </footer>
   </div>
@@ -492,14 +639,18 @@
     const posXValue = document.getElementById('posXValue');
     const posYValue = document.getElementById('posYValue');
 
+    const thresholdRange = document.getElementById('thresholdRange');
+    const thresholdValue = document.getElementById('thresholdValue');
+    const cutoutStatus = document.getElementById('cutoutStatus');
+
     const photoInput = document.getElementById('photoInput');
     const customFrameInput = document.getElementById('customFrameInput');
 
     let activeCategory = 'all';
-    let searchQuery = '';
     let selectedFrameId = null;
     let currentFrameImg = null;
     let userPhotoImg = null;
+    let lastCutoutDataUrl = null;
 
     let photoState = {
       zoom: 1,
@@ -546,9 +697,9 @@
         const drawY = (size - drawH) / 2 + photoState.y;
         ctx.drawImage(userPhotoImg, drawX, drawY, drawW, drawH);
       } else {
-        ctx.fillStyle = '#0f1c2e';
+        ctx.fillStyle = '#260811';
         ctx.fillRect(0, 0, size, size);
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#e7d8b9';
         ctx.font = 'bold 34px Tahoma, Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('اختر صورتك الشخصية للبدء', size / 2, size / 2 - 14);
@@ -565,6 +716,8 @@
       if (!frame) return;
       selectedFrameId = frame.id;
       activeFrameNameEl.textContent = frame.name;
+      lastCutoutDataUrl = null;
+      cutoutStatus.textContent = '';
 
       const fullUrl = resolveFrameUrl(frame.src);
       const img = new Image();
@@ -598,25 +751,96 @@
         const fullUrl = resolveFrameUrl(frame.src);
         const card = document.createElement('div');
         card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
-        card.innerHTML = `
-          <div class="frame-thumb-wrap">
-            <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
-          </div>
-          <div class="frame-name">${frame.name}</div>
-        `;
 
-        const thumbImg = card.querySelector('img');
-        thumbImg.addEventListener('error', () => {
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'frame-thumb-wrap';
+
+        const img = document.createElement('img');
+        img.src = fullUrl;
+        img.alt = frame.name;
+        img.loading = 'lazy';
+
+        img.addEventListener('error', () => {
           console.error(`تعذر تحميل الملف من ${frame.src} — ${frame.name}`);
-          const wrap = card.querySelector('.frame-thumb-wrap');
-          if (wrap) {
-            wrap.innerHTML = `<span class="fallback-msg">${frame.name}</span>`;
-          }
+          thumbWrap.innerHTML = '';
+          const msg = document.createElement('span');
+          msg.className = 'fallback-msg';
+          msg.textContent = frame.name;
+          thumbWrap.appendChild(msg);
         });
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'frame-name';
+        nameEl.textContent = frame.name;
+
+        thumbWrap.appendChild(img);
+        card.appendChild(thumbWrap);
+        card.appendChild(nameEl);
 
         card.addEventListener('click', () => selectFrame(frame));
         framesGrid.appendChild(card);
       });
+    }
+
+    function cutoutCurrentFrameToPng() {
+      if (!currentFrameImg) {
+        cutoutStatus.textContent = 'اختر إطاراً أولاً أو ارفع إطاراً من جهازك لتفريغه.';
+        return;
+      }
+
+      try {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = currentFrameImg.naturalWidth || 1080;
+        tempCanvas.height = currentFrameImg.naturalHeight || 1080;
+        const tCtx = tempCanvas.getContext('2d');
+        tCtx.drawImage(currentFrameImg, 0, 0, tempCanvas.width, tempCanvas.height);
+
+        const imgData = tCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+        const data = imgData.data;
+        const threshold = Number(thresholdRange.value);
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const minChannel = Math.min(r, g, b);
+          const maxChannel = Math.max(r, g, b);
+          const saturation = maxChannel - minChannel;
+
+          if (minChannel >= threshold && saturation <= 22) {
+            data[i + 3] = 0;
+          }
+        }
+
+        tCtx.putImageData(imgData, 0, 0);
+        const pngDataUrl = tempCanvas.toDataURL('image/png');
+        lastCutoutDataUrl = pngDataUrl;
+
+        const cleanedImg = new Image();
+        cleanedImg.onload = () => {
+          currentFrameImg = cleanedImg;
+          renderCanvas();
+          cutoutStatus.textContent = 'تم تفريغ الإطار بصيغة PNG شفاف وتحديث المعاينة.';
+        };
+        cleanedImg.src = pngDataUrl;
+      } catch (err) {
+        cutoutStatus.textContent = 'تعذر قراءة بكسل الإطار (تأكد من تشغيل الصفحة عبر خادم/نطاق متوافق أو رفع الإطار من جهازك).';
+        console.error(err);
+      }
+    }
+
+    function downloadCutoutPng() {
+      if (!lastCutoutDataUrl && currentFrameImg) {
+        cutoutCurrentFrameToPng();
+      }
+      if (!lastCutoutDataUrl) {
+        cutoutStatus.textContent = 'لا يوجد إطار جاهز للتنزيل بصيغة PNG مفرّغ.';
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = `${selectedFrameId || 'frame'}-transparent.png`;
+      link.href = lastCutoutDataUrl;
+      link.click();
     }
 
     function updateControlsDisplay() {
@@ -652,6 +876,13 @@
       renderCanvas();
     });
 
+    thresholdRange.addEventListener('input', () => {
+      thresholdValue.textContent = thresholdRange.value;
+    });
+
+    document.getElementById('cutoutFrameBtn').addEventListener('click', cutoutCurrentFrameToPng);
+    document.getElementById('downloadCutoutPngBtn').addEventListener('click', downloadCutoutPng);
+
     document.getElementById('uploadPhotoBtn').addEventListener('click', () => photoInput.click());
     photoInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -680,7 +911,9 @@
         img.onload = () => {
           selectedFrameId = 'custom-local-frame';
           currentFrameImg = img;
+          lastCutoutDataUrl = ev.target.result;
           activeFrameNameEl.textContent = file.name;
+          cutoutStatus.textContent = 'تم تحميل الإطار من جهازك؛ يمكنك تفريغه أو تركيبه مباشرة.';
           renderFramesGrid();
           renderCanvas();
         };
@@ -707,7 +940,6 @@
     });
 
     searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
       renderFramesGrid();
     });
 
