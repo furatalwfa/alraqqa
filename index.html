@@ -616,17 +616,20 @@ function loadSingleFrame(frame) {
         return;
       }
 
-      filtered.forEach((frame) => {
-        const fullUrl = resolveFrameUrl(frame.src);
-        const card = document.createElement('div');
-        card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
-        card.innerHTML = `
-          <div class="frame-thumb-wrap">
-            <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
-          </div>
-          <div class="frame-name">${frame.name}</div>
-          <span class="frame-tag">${frame.tag}</span>
-        `;
+   framesGrid.innerHTML = '';
+
+filtered.forEach((frame) => {
+  const fullUrl = resolveFrameUrl(frame.src);
+  const card = document.createElement('div');
+  card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
+  card.innerHTML = `
+    <div class="frame-thumb-wrap">
+      <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
+    </div>
+    <div class="frame-name">${frame.name}</div>
+  `;
+  framesGrid.appendChild(card);
+});
 
         const thumbImg = card.querySelector('img');
         thumbImg.addEventListener('error', () => {
