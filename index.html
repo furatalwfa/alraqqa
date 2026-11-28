@@ -105,7 +105,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       font-size: 0.98rem;
     }
@@ -340,10 +340,14 @@
     }
 
     .status-note {
-      margin-top: 10px;
+      margin-top: 6px;
       font-size: 0.84rem;
       color: var(--text-muted);
       min-height: 22px;
+    }
+
+    .status-note:empty {
+      display: none;
     }
 
     .status-note.error {
@@ -388,7 +392,6 @@
         <span class="brand-badge">اليوم الوطني السوري</span>
       </div>
       <div class="header-actions">
-        <button type="button" id="downloadSourceBtn">تحميل ملف index.html</button>
         <label class="btn-upload btn-primary" for="photoInput">
           <span>اختر صورتك الشخصية</span>
         </label>
@@ -401,7 +404,7 @@
     <section class="hero">
       <h1>ركّب إطار <span>اليوم الوطني السوري</span> على صورتك بسهولة</h1>
       <p>
-        اختر الإطار المناسب، ارفع صورتك، اضبط حجمها وموقعها مباشرة داخل المتصفح دون رفع أي صور إلى خوادم خارجية، ثم حمّل النتيجة بصيغة PNG.
+        هذه هدية متواضعة لأحرار وثوار سوريا من أخيكم فرات الوفا من لديه اقتراح تصاميم لإطارات أخرى يرجى متابعتي عبر الفيسبوك لاستقبال طلباتكم
       </p>
     </section>
 
@@ -442,14 +445,14 @@
             <button type="button" class="btn-gold" id="downloadBtn">تحميل PNG</button>
           </div>
 
-          <div id="statusNote" class="status-note">اسحب الصورة داخل الإطار لتحريكها أو استخدم أشرطة التحكم.</div>
+          <div id="statusNote" class="status-note"></div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-title">
           <span>مكتبة الإطارات</span>
-          <span id="framesCountLabel" style="font-size:0.85rem;color:var(--text-muted);">8 تصاميم</span>
+          <span id="framesCountLabel" style="font-size:0.85rem;color:var(--text-muted);">6 تصاميم</span>
         </div>
 
         <div class="filters-bar" id="categoryFilters">
@@ -462,7 +465,7 @@
           type="search"
           id="frameSearch"
           class="search-input"
-          placeholder="ابحث باسم الإطار (مثال: مهندس، دكتور، طبيبة، إعلامية، سياسي، وطني)..."
+          placeholder="ابحث باسم الإطار (مثال: دكتور، طبيبة، إعلامية، سياسي، وطني)..."
         />
 
         <div class="frames-grid" id="framesGrid"></div>
@@ -474,6 +477,7 @@
     <div class="container">
       <div>فرات الوفا — معالجة محلية فورية عبر HTML5 Canvas</div>
       <div class="social-links">
+        <a href="https://furatalwfa.github.io/alraqqa/#top">الموقع الرسمي</a>
         <a href="https://www.facebook.com/share/1QPChYoDiG/" target="_blank" rel="noopener">فرات الوفا (فيسبوك)</a>
         <a href="https://t.me/raqqarwb" target="_blank" rel="noopener">إعلاميون بلا حدود الرقة (تيليجرام)</a>
         <a href="https://www.facebook.com/share/1E4H2t2nCP/" target="_blank" rel="noopener">إعلاميون بلا حدود الرقة (فيسبوك)</a>
@@ -483,16 +487,31 @@
   </footer>
 
   <script>
+    const BASE_URL = 'https://furatalwfa.github.io/alraqqa/';
+
     const FRAMES_DATA = [
-      { id: '01', name: 'مهندس', src: 'frames/01-engineer-m.png_2.png', category: 'professions', tag: 'مهني' },
-      { id: '02', name: 'دكتور', src: 'frames/02-doctor-m_2.png', category: 'professions', tag: 'مهني' },
-      { id: '03', name: 'طبيبة', src: 'frames/03-doctor-f_2.png', category: 'professions', tag: 'مهني' },
-      { id: '04', name: 'ناشطة إعلامية', src: 'frames/04-media-activist-f_2.png', category: 'professions', tag: 'مهني' },
-      { id: '06', name: 'ناشطة سياسية', src: 'frames/06-political-activist-f_2.png', category: 'professions', tag: 'مهني' },
-      { id: '07', name: 'ناشط سياسي', src: 'frames/07-political-activist-m_2.png', category: 'professions', tag: 'مهني' },
-      { id: '08', name: 'اليوم الوطني السوري', src: 'frames/08-national-day_2.png', category: 'national', tag: 'وطني' },
-      { id: '10', name: 'مهندسة', src: 'frames/10-engineer-f_2.png', category: 'professions', tag: 'مهني' }
+      { id: '02', name: 'دكتور', src: 'frames/02-doctor-m.png', category: 'professions', tag: 'مهني' },
+      { id: '03', name: 'طبيبة', src: 'frames/03-doctor-f.png', category: 'professions', tag: 'مهني' },
+      { id: '04', name: 'ناشطة إعلامية', src: 'frames/04-media-activist-f.png', category: 'professions', tag: 'مهني' },
+      { id: '06', name: 'ناشطة سياسية', src: 'frames/06-political-activist-f.png', category: 'professions', tag: 'مهني' },
+      { id: '07', name: 'ناشط سياسي', src: 'frames/07-political-activist-m.png', category: 'professions', tag: 'مهني' },
+      { id: '08', name: 'اليوم الوطني السوري', src: 'frames/08-national-day.png', category: 'national', tag: 'وطني' }
     ];
+
+    function resolveFrameUrl(src) {
+      return new URL(src, BASE_URL).href;
+    }
+
+    function triggerFileDownload(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     const canvas = document.getElementById('editorCanvas');
     const ctx = canvas.getContext('2d');
@@ -513,7 +532,6 @@
     const posYValue = document.getElementById('posYValue');
     const resetBtn = document.getElementById('resetBtn');
     const downloadBtn = document.getElementById('downloadBtn');
-    const downloadSourceBtn = document.getElementById('downloadSourceBtn');
 
     let currentFilter = 'all';
     let currentSearch = '';
@@ -531,8 +549,8 @@
     };
 
     function setStatus(msg, isError = false) {
-      statusNote.textContent = msg;
-      statusNote.classList.toggle('error', isError);
+      statusNote.textContent = msg || '';
+      statusNote.classList.toggle('error', Boolean(isError));
     }
 
     function renderFramesLibrary() {
@@ -546,16 +564,18 @@
       framesCountLabel.textContent = `${filtered.length} تصميم`;
 
       if (!filtered.length) {
-        framesGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;">لا توجد إطارات مطابقة للبحث.</p>';
+        framesGrid.innerHTML =
+          '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;">لا توجد إطارات مطابقة للبحث.</p>';
         return;
       }
 
       filtered.forEach((frame) => {
+        const fullUrl = resolveFrameUrl(frame.src);
         const card = document.createElement('div');
         card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
         card.innerHTML = `
           <div class="frame-thumb-wrap">
-            <img src="${frame.src}" alt="${frame.name}" loading="lazy" />
+            <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
           </div>
           <div class="frame-name">${frame.name}</div>
           <span class="frame-tag">${frame.tag}</span>
@@ -577,7 +597,9 @@
       activeFrameLabel.textContent = `إطار: ${frame.name}`;
       renderFramesLibrary();
 
+      const fullUrl = resolveFrameUrl(frame.src);
       const img = new Image();
+      img.crossOrigin = 'anonymous';
       img.onload = () => {
         frameImage = img;
         drawCanvas();
@@ -586,9 +608,9 @@
       img.onerror = () => {
         frameImage = new Image();
         drawCanvas();
-        setStatus(`تعذر تحميل ${frame.src} — تأكد من وجود الملف بنفس الاسم داخل مجلد frames/`, true);
+        setStatus(`تعذر تحميل ${fullUrl} — تحقق من وجود الملف في مجلد frames/`, true);
       };
-      img.src = frame.src;
+      img.src = fullUrl;
     }
 
     function drawCanvas() {
@@ -603,18 +625,6 @@
         const drawH = userImage.height * baseRatio * state.scale;
 
         ctx.drawImage(userImage, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
-        ctx.restore();
-      } else {
-        ctx.save();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '700 34px Cairo, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('ارفع صورتك الشخصية للبدء', canvas.width / 2, canvas.height / 2 - 12);
-        ctx.font = '400 24px Cairo, sans-serif';
-        ctx.fillStyle = '#fde047';
-        ctx.fillText('تتم المعالجة محلياً داخل متصفحك', canvas.width / 2, canvas.height / 2 + 34);
         ctx.restore();
       }
 
@@ -768,26 +778,17 @@
     downloadBtn.addEventListener('click', () => {
       try {
         drawCanvas();
-        const link = document.createElement('a');
-        link.download = `forat-al-wafa-${selectedFrameId}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        setStatus('تم تجهيز الصورة وتحميلها بصيغة PNG.');
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            setStatus('تعذر تصدير الصورة؛ تأكد من تحميل الصور من نفس النطاق أو من جهازك.', true);
+            return;
+          }
+          triggerFileDownload(`alraqqa-frame-${selectedFrameId}.png`, blob);
+          setStatus('تم تجهيز الصورة وتحميلها بصيغة PNG.');
+        }, 'image/png');
       } catch (err) {
         setStatus('تعذر تصدير الصورة؛ تأكد من تحميل الصور من نفس النطاق أو من جهازك.', true);
       }
-    });
-
-    downloadSourceBtn.addEventListener('click', () => {
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'index.html';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus('تم تحميل ملف index.html إلى جهازك.');
     });
 
     renderFramesLibrary();
