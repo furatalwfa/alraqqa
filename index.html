@@ -116,7 +116,7 @@
       border: 1.5px solid var(--gold);
       border-radius: 20px;
       padding: 18px 22px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     }
 
@@ -151,6 +151,63 @@
 
     .featured-desc {
       font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quran-radio-card {
+      background: var(--bg-maroon-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    .quran-radio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(152, 133, 97, 0.25);
+    }
+
+    .quran-radio-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .quran-radio-status {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .quran-radio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quran-station-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .quran-volume-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 175px;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
@@ -488,6 +545,32 @@
       </div>
     </section>
 
+    <section class="quran-radio-card" aria-label="راديو القرآن الكريم">
+      <div class="quran-radio-header">
+        <span class="quran-radio-title">راديو القرآن الكريم</span>
+        <span class="quran-radio-status" id="quranStatus">جاهز للتشغيل</span>
+      </div>
+
+      <div class="quran-radio-controls">
+        <div class="quran-station-group">
+          <button type="button" class="btn btn-gold" id="quranToggleBtn">تشغيل الراديو</button>
+          <select id="quranStationSelect" class="search-input" style="flex: initial; min-width: 220px;">
+            <option value="https://qurango.net/radio/mix">إذاعة القرآن الكريم — بث متنوع</option>
+            <option value="https://qurango.net/radio/maher">الشيخ ماهر المعيقلي</option>
+            <option value="https://qurango.net/radio/yasser">الشيخ ياسر الدوسري</option>
+            <option value="https://qurango.net/radio/mishary_alafasi">الشيخ مشاري العفاسي</option>
+          </select>
+        </div>
+
+        <div class="quran-volume-group">
+          <span>الصوت</span>
+          <input id="quranVolumeRange" type="range" min="0" max="100" value="70" />
+        </div>
+      </div>
+
+      <audio id="quranAudio" preload="none"></audio>
+    </section>
+
     <main class="workspace">
       <section class="panel" aria-label="المعاينة والتعديل">
         <div class="panel-title">
@@ -626,6 +709,88 @@
       { id: 'raqqa-khair', name: 'رقة الخير تنبض فينا', category: 'national', src: 'frames/29-raqqa-khair.png' }
     ];
 
+    // راديو القرآن الكريم
+    const quranAudio = document.getElementById('quranAudio');
+    const quranToggleBtn = document.getElementById('quranToggleBtn');
+    const quranStationSelect = document.getElementById('quranStationSelect');
+    const quranVolumeRange = document.getElementById('quranVolumeRange');
+    const quranStatus = document.getElementById('quranStatus');
+
+    let quranUserPaused = false;
+    let quranAutoplayOnInteractionDone = false;
+
+    quranAudio.volume = Number(quranVolumeRange.value) / 100;
+    quranAudio.src = quranStationSelect.value;
+
+    function syncQuranUi() {
+      const isPlaying = !quranAudio.paused;
+      quranToggleBtn.textContent = isPlaying ? 'إيقاف الراديو' : 'تشغيل الراديو';
+      quranStatus.textContent = isPlaying ? 'يعمل الآن' : 'متوقف';
+    }
+
+    async function startQuranRadio(isAuto = false) {
+      try {
+        if (!quranAudio.src) {
+          quranAudio.src = quranStationSelect.value;
+        }
+        await quranAudio.play();
+        quranUserPaused = false;
+        syncQuranUi();
+      } catch (err) {
+        if (isAuto) {
+          quranStatus.textContent = 'سيبدأ تلقائياً عند أول نقرة، أو اضغط تشغيل';
+        } else {
+          quranStatus.textContent = 'تعذر تشغيل البث حالياً، جرّب إذاعة أخرى';
+        }
+      }
+    }
+
+    quranToggleBtn.addEventListener('click', () => {
+      if (quranAudio.paused) {
+        startQuranRadio(false);
+      } else {
+        quranAudio.pause();
+        quranUserPaused = true;
+        syncQuranUi();
+      }
+    });
+
+    quranStationSelect.addEventListener('change', () => {
+      const wasPlaying = !quranAudio.paused;
+      quranAudio.src = quranStationSelect.value;
+      quranAudio.load();
+      if (wasPlaying || !quranUserPaused) {
+        startQuranRadio(false);
+      }
+    });
+
+    quranVolumeRange.addEventListener('input', () => {
+      quranAudio.volume = Number(quranVolumeRange.value) / 100;
+    });
+
+    quranAudio.addEventListener('play', syncQuranUi);
+    quranAudio.addEventListener('pause', syncQuranUi);
+    quranAudio.addEventListener('waiting', () => {
+      quranStatus.textContent = 'جاري الاتصال بالبث...';
+    });
+    quranAudio.addEventListener('error', () => {
+      quranStatus.textContent = 'تعذر تحميل هذه الإذاعة، اختر إذاعة أخرى';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startQuranRadio(true);
+    });
+
+    document.addEventListener('pointerdown', () => {
+      if (!quranAutoplayOnInteractionDone) {
+        quranAutoplayOnInteractionDone = true;
+        if (quranAudio.paused && !quranUserPaused) {
+          startQuranRadio(true);
+        }
+      }
+    }, { passive: true });
+
+    // محرر الإطارات ومكتبة التصاميم
     const canvas = document.getElementById('editorCanvas');
     const ctx = canvas.getContext('2d');
     const framesGrid = document.getElementById('framesGrid');
