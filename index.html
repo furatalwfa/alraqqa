@@ -489,7 +489,7 @@
   <script>
     const BASE_URL = 'https://furatalwfa.github.io/alraqqa/';
 
-    const FRAMES_DATA  = [
+    const FRAMES_DATA  const FRAMES_DATA = [
   { id: 'engineer-m', name: 'مهندس', src: 'frames/01-engineer-m.png' },
   { id: 'doctor-m', name: 'طبيب', src: 'frames/02-doctor-m.png' },
   { id: 'doctor-f', name: 'طبيبة', src: 'frames/03-doctor-f.png' },
@@ -503,17 +503,22 @@
   { id: 'national-day-umber', name: 'اليوم الوطني السوري - عنابي', src: 'frames/11-national-day-umber.png' }
 ];
 
-// دالة مساعدة للتحقق من توفر ملفات الإطارات وتفادي تعطل الـ Canvas عند عدم العثور على ملف
-function preloadFrameImage(frameItem) {
+function loadSingleFrame(frame) {
   return new Promise((resolve) => {
+    const targetSrc = frame && frame.src ? frame.src : '';
+    if (!targetSrc) {
+      console.error('تعذر تحميل الملف: مسار src مفقود في:', frame);
+      resolve({ ...frame, img: null, loaded: false });
+      return;
+    }
+
     const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => resolve({ ...frameItem, img, loaded: true });
+    img.onload = () => resolve({ ...frame, img, loaded: true });
     img.onerror = () => {
-      console.warn('تعذر تحميل الإطار:', frameItem.src);
-      resolve({ ...frameItem, img: null, loaded: false });
+      console.error(`تعذر تحميل الملف من ${targetSrc} — ${frame.name}`);
+      resolve({ ...frame, img: null, loaded: false });
     };
-    img.src = frameItem.src;
+    img.src = targetSrc;
   });
 }
 
