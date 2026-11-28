@@ -9,16 +9,19 @@
 - **تصدير ملف `index.html`:** إمكانية تحميل نسخة من ملف `index.html` مباشرة من واجهة التطبيق.
 
 ## هيكلة المستودع
-- `index.html`: واجهة التطبيق الكاملة متضمنة التنسيق (`CSS`) والمنطق البرمجي (`JavaScript`) ومصفوفة `FRAMES_DATA`.
-- `frames/`: مجلد يحتوي على ملفات الإطارات الفردية بصيغة `PNG` في جذر المستودع (بجانب `index.html` وليس بداخله)، مثل:
-  - `01-engineer-m.png_2.png` (مهندس)
-  - `02-doctor-m_2.png` (دكتور)
-  - `03-doctor-f_2.png` (طبيبة)
-  - `04-media-activist-f_2.png` (ناشطة إعلامية)
-  - `06-political-activist-f_2.png` (ناشطة سياسية)
-  - `07-political-activist-m_2.png` (ناشط سياسي)
-  - `08-national-day_2.png` (اليوم الوطني السوري)
-  - `10-engineer-f_2.png` (مهندسة)
+const FRAMES_DATA = [
+  { id: 'engineer-m', name: 'مهندس', src: 'frames/01-engineer-m.png' },
+  { id: 'doctor-m', name: 'طبيب', src: 'frames/02-doctor-m.png' },
+  { id: 'doctor-f', name: 'طبيبة', src: 'frames/03-doctor-f.png' },
+  { id: 'media-activist-f', name: 'إعلامية', src: 'frames/04-media-activist-f.png' },
+  { id: 'political-activist-f', name: 'ناشطة سياسية', src: 'frames/06-political-activist-f.png' },
+  { id: 'political-activist-m', name: 'ناشط سياسي', src: 'frames/07-political-activist-m.png' },
+  { id: 'national-day-08', name: 'اليوم الوطني السوري', src: 'frames/08-national-day.png' },
+  { id: 'national-day-green', name: 'اليوم الوطني السوري - أخضر', src: 'frames/09-national-day-green.png' },
+  { id: 'engineer-f', name: 'مهندسة', src: 'frames/10-engineer-f.png' },
+  { id: 'national-day-gold', name: 'اليوم الوطني السوري - ذهبي', src: 'frames/11-national-day-gold.png' },
+  { id: 'national-day-umber', name: 'اليوم الوطني السوري - عنابي', src: 'frames/12-national-day-umber.png' }
+];
 - `README.md`: ملف توثيق المشروع وشرح طريقة إعداده ونشره.
 
 ## متطلبات ملفات الإطارات
