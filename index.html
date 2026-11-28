@@ -489,14 +489,33 @@
   <script>
     const BASE_URL = 'https://furatalwfa.github.io/alraqqa/';
 
-    const FRAMES_DATA = [
-      { id: '02', name: 'دكتور', src: 'frames/02-doctor-m.png', category: 'professions', tag: 'مهني' },
-      { id: '03', name: 'طبيبة', src: 'frames/03-doctor-f.png', category: 'professions', tag: 'مهني' },
-      { id: '04', name: 'ناشطة إعلامية', src: 'frames/04-media-activist-f.png', category: 'professions', tag: 'مهني' },
-      { id: '06', name: 'ناشطة سياسية', src: 'frames/06-political-activist-f.png', category: 'professions', tag: 'مهني' },
-      { id: '07', name: 'ناشط سياسي', src: 'frames/07-political-activist-m.png', category: 'professions', tag: 'مهني' },
-      { id: '08', name: 'اليوم الوطني السوري', src: 'frames/08-national-day.png', category: 'national', tag: 'وطني' }
-    ];
+    const FRAMES_DATA  = [
+  { id: 'engineer-m', name: 'مهندس', src: 'frames/01-engineer-m.png' },
+  { id: 'doctor-m', name: 'طبيب', src: 'frames/02-doctor-m.png' },
+  { id: 'doctor-f', name: 'طبيبة', src: 'frames/03-doctor-f.png' },
+  { id: 'media-activist-f', name: 'إعلامية', src: 'frames/04-media-activist-f.png' },
+  { id: 'political-activist-f', name: 'ناشطة سياسية', src: 'frames/06-political-activist-f.png' },
+  { id: 'political-activist-m', name: 'ناشط سياسي', src: 'frames/07-political-activist-m.png' },
+  { id: 'national-day-08', name: 'اليوم الوطني السوري', src: 'frames/08-national-day.png' },
+  { id: 'national-day-green', name: 'اليوم الوطني السوري - أخضر', src: 'frames/09-national-day-green.png' },
+  { id: 'engineer-f', name: 'مهندسة', src: 'frames/10-engineer-f.png' },
+  { id: 'national-day-gold', name: 'اليوم الوطني السوري - ذهبي', src: 'frames/11-national-day-gold.png' },
+  { id: 'national-day-umber', name: 'اليوم الوطني السوري - عنابي', src: 'frames/12-national-day-umber.png' }
+];
+
+// دالة مساعدة للتحقق من توفر ملفات الإطارات وتفادي تعطل الـ Canvas عند عدم العثور على ملف
+function preloadFrameImage(frameItem) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve({ ...frameItem, img, loaded: true });
+    img.onerror = () => {
+      console.warn('تعذر تحميل الإطار:', frameItem.src);
+      resolve({ ...frameItem, img: null, loaded: false });
+    };
+    img.src = frameItem.src;
+  });
+}
 
     function resolveFrameUrl(src) {
       return new URL(src, BASE_URL).href;
