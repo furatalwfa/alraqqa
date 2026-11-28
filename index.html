@@ -618,29 +618,31 @@ function loadSingleFrame(frame) {
 
    framesGrid.innerHTML = '';
 
-filtered.forEach((frame) => {
-  const fullUrl = resolveFrameUrl(frame.src);
-  const card = document.createElement('div');
-  card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
-  card.innerHTML = `
-    <div class="frame-thumb-wrap">
-      <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
-    </div>
-    <div class="frame-name">${frame.name}</div>
-  `;
-  framesGrid.appendChild(card);
-});
+framesGrid.innerHTML = '';
+
+      filtered.forEach((frame) => {
+        const fullUrl = resolveFrameUrl(frame.src);
+        const card = document.createElement('div');
+        card.className = `frame-card ${frame.id === selectedFrameId ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="frame-thumb-wrap">
+            <img src="${fullUrl}" alt="${frame.name}" loading="lazy" />
+          </div>
+          <div class="frame-name">${frame.name}</div>
+        `;
 
         const thumbImg = card.querySelector('img');
         thumbImg.addEventListener('error', () => {
-          card.querySelector('.frame-thumb-wrap').innerHTML =
-            '<span style="font-size:0.75rem;color:#fca5a5;padding:6px;">تعذر تحميل الملف من frames/</span>';
+          const wrap = card.querySelector('.frame-thumb-wrap');
+          if (wrap) {
+            wrap.innerHTML =
+              '<span style="font-size:0.75rem;color:#fca5a5;padding:6px;">تعذر تحميل الملف من frames/</span>';
+          }
         });
 
         card.addEventListener('click', () => selectFrame(frame));
         framesGrid.appendChild(card);
       });
-    }
 
     function selectFrame(frame) {
       selectedFrameId = frame.id;
